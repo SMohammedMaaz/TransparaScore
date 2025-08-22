@@ -1,0 +1,146 @@
+# Transpara Score – Explainable ESG Risk Intelligence
+
+## 🌍 Project Overview
+
+**Transpara Score** is an AI-powered ESG (Environmental, Social, Governance) intelligence platform that processes **structured + unstructured financial data** to deliver **transparent, explainable ESG risk scores**. Unlike black-box ESG ratings, Transpara Score emphasizes **interpretability**, allowing financial analysts, auditors, and traders to understand **why** a score was assigned.
+
+## 🚩 Problem Statement
+
+Financial institutions, traders, and regulators need **trustworthy ESG insights** for compliance, investment decisions, and reporting. Existing ESG scoring systems are often **opaque, inconsistent, and overly dependent on large models**. There is a lack of **explainable, lightweight, and modular solutions** that balance accuracy with interpretability.
+
+## 🎯 Objectives
+
+* Build an **explainable ESG scoring model**.
+* Process both **structured (financial ratios, KPIs)** and **unstructured (news, reports)** data.
+* Provide **MVP dashboards** for analysts with drill-down explanations.
+* Deliver a **scalable, production-ready pipeline**.
+
+## ✅ MVP Features
+
+1. **Data Ingestion**
+
+   * Structured: Company financial KPIs, ESG metrics.
+   * Unstructured: News articles, reports, sentiment signals.
+
+2. **Explainable ESG Scoring**
+
+   * Rule-based + ML hybrid model.
+   * SHAP/LIME/TreeExplainer visualizations.
+
+3. **Dashboard (Streamlit)**
+
+   * ESG scorecards per company.
+   * Interactive drill-downs.
+   * Alerts for high-risk ESG events.
+
+4. **APIs**
+
+   * `/score` → ESG risk score.
+   * `/explain` → Explanation & feature attribution.
+   * `/alerts` → Event-driven ESG risk triggers.
+
+## 🛠️ Tech Stack
+
+* **Backend**: FastAPI + Python
+* **ML/NLP**: Scikit-learn, Hugging Face (for sentiment)
+* **Explainability**: SHAP, LIME
+* **Database**: PostgreSQL
+* **UI**: Streamlit (MVP), optional React upgrade
+* **Containerization**: Docker + Docker Compose
+* **Scheduling**: Cron + Celery
+* **Testing**: Pytest
+
+## 🗂️ Architecture
+
+1. **Data Layer** → PostgreSQL
+2. **Processing Layer** → ETL + ML scoring
+3. **Explainability Layer** → SHAP/LIME explanations
+4. **API Layer** → FastAPI endpoints
+5. **UI Layer** → Streamlit dashboard
+6. **Deployment Layer** → Dockerized microservices
+
+## 📊 Database Schema (Simplified)
+
+* `companies (id, name, sector)`
+* `kpis (id, company_id, year, kpi_name, kpi_value)`
+* `news (id, company_id, source, date, sentiment)`
+* `scores (id, company_id, date, esg_score, risk_level)`
+* `explanations (id, score_id, feature, weight)`
+
+## 🔑 USP (Unique Selling Propositions)
+
+* **Explainability-first** ESG scoring 🚦
+* **Hybrid structured + unstructured pipeline** 📊📰
+* **Lightweight & modular (no heavy LLM dependency)** ⚡
+* **Customizable scoring framework** 🛠️
+* **Production-ready Dockerized setup** 🐳
+
+## 🧩 Example Prompting (Unstructured Data)
+
+* Extract ESG signals from news: *“Does this article mention pollution, governance scandals, or CSR initiatives?”*
+* Sentiment classification: *“Is this news positive, neutral, or negative for ESG context?”*
+* Entity recognition: *“Which company is mentioned?”*
+
+## 📦 Installation & Setup
+
+```bash
+# Clone repo
+$ git clone https://github.com/your-repo/transpara-score.git
+$ cd transpara-score
+
+# Setup environment
+$ python3 -m venv venv
+$ source venv/bin/activate
+$ pip install -r requirements.txt
+
+# Run API
+$ uvicorn api.main:app --reload
+
+# Run Dashboard
+$ streamlit run dashboard/app.py
+
+# Run Docker (optional)
+$ docker-compose up --build
+```
+
+## 🚀 Usage
+
+1. Access API: `http://localhost:8000/docs`
+2. Access Dashboard: `http://localhost:8501`
+3. Example API call:
+
+```bash
+curl -X POST http://localhost:8000/score -H "Content-Type: application/json" -d '{"company_id": 1}'
+```
+
+## 🗓️ Hackathon Roadmap
+
+**Day 1**: Setup DB + API skeleton + sample data
+**Day 2**: Build ML + explainability pipeline
+**Day 3**: Integrate dashboard + final pitch deck
+
+## 📑 Deliverables
+
+* **Prototype**: Working ESG scoring dashboard
+* **Docs**: README, API docs, PPT, demo video
+* **Deployment**: Docker-compose setup
+
+## 👩‍💻 Team Roles
+
+* **Data Lead** → Preprocessing & KPIs
+* **ML Lead** → Model + Explainability
+* **Backend Lead** → API & DB
+* **Frontend Lead** → Dashboard
+* **Pitch Lead** → Storytelling & Presentation
+
+## 🎤 Pitch Deck Flow
+
+1. Problem → ESG opacity
+2. Solution → Transparent ESG scores
+3. Demo → Dashboard walkthrough
+4. Differentiator → Explainability-first approach
+5. Roadmap → Scale beyond MVP
+
+---
+
+🔥 With **Transpara Score**, ESG risks are not just predicted — they’re **explained**.
